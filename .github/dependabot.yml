@@ -1,0 +1,53 @@
+version: 2
+
+updates:
+  # Rust dependencies. This is a library, so Dependabot raises the requirements in
+  # Cargo.toml itself (no lockfile is committed).
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: daily
+    # Consider new releases as soon as they are published (GitHub otherwise waits 3 days).
+    cooldown:
+      default-days: 0
+    versioning-strategy: increase
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      # The egui family moves together: one pull request per egui release.
+      egui:
+        patterns:
+          - egui
+          - eframe
+          - egui_extras
+          - epaint
+          - emath
+          - ecolor
+          - egui-wgpu
+          - egui-winit
+          - egui_glow
+          - egui_kittest
+      # Everything else, in a second pull request.
+      dependencies:
+        patterns:
+          - "*"
+
+  # The actions pinned in the CI workflow.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    commit-message:
+      prefix: chore(ci)
+    groups:
+      github-actions:
+        patterns:
+          - "*"
