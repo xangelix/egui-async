@@ -45,7 +45,7 @@ atomic_float = "1"
 tracing = "0.1"
 bitflags = "2"
 
-egui = { version = "0.37", optional = true, default-features = false }
+egui = { version = "0.38", optional = true, default-features = false }
 
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 tokio = { version = "1", default-features = false, features = [
@@ -60,11 +60,13 @@ wasm-bindgen-futures = "0.4"
 # Only used by the examples, which are native apps. Several of these do not build for
 # wasm32-unknown-unknown without extra configuration, which would block the WASM tests.
 [target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
-eframe = "0.37"
+eframe = "0.38"
 reqwest = { version = "0.13", features = ["json"] }
 rand = "0.10"
 serde_json = "1"
-walkers = "0.63"
+# `walkers` has no release on `egui` 0.38 yet: use its upstream pull request for egui 0.38
+# (podusowski/walkers#711) until one is published.
+walkers = { git = "https://github.com/emilk/walkers", rev = "57a7ebb02bd2c289cffce34c3ceae47766fe1bc7" }
 
 [target.'cfg(target_family = "wasm")'.dev-dependencies]
 wasm-bindgen-test = "0.3.79"

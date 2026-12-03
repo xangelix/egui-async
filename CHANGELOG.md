@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+This release upgrades to **`egui` 0.38**.
+
+### ⚠️ Breaking Changes
+
+- **`egui` 0.38:** The `egui` dependency is now `0.38`, so apps must upgrade `egui`/`eframe` to 0.38 alongside this crate. The `egui-async` API itself is unchanged: no `egui` 0.38 change required a change to its types, methods, or widgets.
+
+### Tooling & Chore
+
+- **Dependencies:** Bumped `eframe` to 0.38 for the examples. `walkers` (used by the `advanced` example) has no release on `egui` 0.38 yet, so the example builds it from its upstream `egui` 0.38 pull request (podusowski/walkers#711) by git revision until one is published. `walkers` is a dev-dependency only, so the published crate is unaffected.
+
 ## v0.8.0
 
 This release upgrades to **`egui` 0.37**.
