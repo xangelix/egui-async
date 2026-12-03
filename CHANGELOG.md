@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.9.0
 
 This release upgrades to **`egui` 0.38**.
 
