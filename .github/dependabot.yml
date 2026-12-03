@@ -10,7 +10,6 @@ updates:
     # Consider new releases as soon as they are published (GitHub otherwise waits 3 days).
     cooldown:
       default-days: 0
-    versioning-strategy: increase
     open-pull-requests-limit: 10
     labels:
       - dependencies
