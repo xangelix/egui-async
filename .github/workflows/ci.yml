@@ -11,7 +11,7 @@ jobs:
       options: --user root # How I wish this were GitLab
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       
       - name: Install Rust
         run: curl https://gitlab.com/xangelix-pub/init/-/raw/main/os/arch/rust.sh | sh
